@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Sayangku ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffb6d5, #d8b4fe, #ffc8dd);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 35px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(150,50,100,0.2);
+    animation: muncul 1s ease;
+}
+
+.emoji {
+    font-size: 65px;
+    animation: detak 1.5s infinite;
+    margin-bottom: 10px;
+}
+
+h1, h2, h3 {
+    color: #e84393;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 25px;
+    margin: 20px 0;
+}
+
+.subtitle {
+    color: #777;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+button {
+    border: none;
+    background: linear-gradient(45deg, #ff4f9a, #c850c0);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(255,79,154,0.3);
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+button:active {
+    transform: scale(0.85);
+}
+
+#message p {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.flower {
+    font-size: 55px;
+    margin: 20px 0;
+}
+
+.love {
+    color: #ff4081;
+    font-size: 27px;
+    font-weight: bold;
+    margin: 25px 0;
+    animation: detak 1.2s infinite;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    color: #d16b9e;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+.final {
+    color: #e84393 !important;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* HATI MELAYANG */
+.heart {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 1;
+    animation: terbang linear forwards;
+}
+
+@keyframes terbang {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* ANIMASI DETAK */
+@keyframes detak {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* ANIMASI MUNCUL */
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ANIMASI ZOOM */
+.pop {
+    animation: popIn 0.8s ease;
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    70% {
+        transform: scale(1.1);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* LEDAKAN HATI */
+.burst-heart {
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+    font-size: 25px;
+    animation: burst 1.5s ease-out forwards;
+}
+
+@keyframes burst {
+    0% {
+        opacity: 1;
+        transform: translate(0,0) scale(0.5);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x),var(--y)) scale(2) rotate(360deg);
+    }
+}
+
+/* KILAUAN */
+.sparkle {
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+    animation: kilau 1s ease-out forwards;
+}
+
+@keyframes kilau {
+    0% {
+        opacity: 1;
+        transform: scale(0);
+    }
+    50% {
+        transform: scale(1.5);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+
+/* EFEK GETAR */
+.shake {
+    animation: shake 0.5s ease;
+}
+
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+/* EFEK SENTUH */
+.ripple {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #ff4f9a;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+    animation: ripple 0.7s ease-out forwards;
+}
+
+@keyframes ripple {
+    to {
+        width: 100px;
+        height: 100px;
+        opacity: 0;
+        margin-left: -40px;
+        margin-top: -40px;
+    }
+}
+
+@media(max-width:480px) {
+    .card {
+        padding: 30px 20px;
+    }
+    h1 { font-size: 27px; }
+    h2 { font-size: 22px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card" id="card">
+
+        <div class="emoji">💗</div>
+
+        <h1>Hai, Sayang!</h1>
+
+        <p class="subtitle">
+            Ada sesuatu yang ingin aku sampaikan kepadamu...
+        </p>
+
+        <button id="openBtn">
+            Buka Pesan ❤️
+        </button>
+
+        <div id="message" class="hidden">
+
+            <div class="flower">🌷</div>
+
+            <h2>Semangat Terus, Sayang! ❤️</h2>
+
+            <p>
+                Aku tahu hari-harimu mungkin tidak selalu mudah.
+                Ada kalanya kamu merasa lelah, bosan,
+                bahkan ingin menyerah.
+            </p>
+
+            <p>
+                Tapi aku ingin kamu tahu bahwa kamu jauh
+                lebih kuat dari apa yang kamu pikirkan.
+            </p>
+
+            <p>
+                Jangan terlalu keras sama diri sendiri, ya.
+                Tidak apa-apa kalau hari ini belum sempurna.
+                Tidak apa-apa kalau kamu perlu istirahat.
+            </p>
+
+
+            <h3>Jangan Menyerah, Ya Sayang! 🥰</h3>
+
+
+            <div class="love">
+                I LOVE YOU ❤️
+            </div>
+
+            <button id="loveBtn">
+                Klik Kalau Kamu Sayang Aku 💕
+            </button>
+
+            <p id="finalMessage" class="final hidden">
+                Hehehe, aku juga sayang banget sama kamu!
+                Jangan lupa bahagia hari ini, ya! 💗
+            </p>
+
+        </div>
+
+        <footer>
+            Dibuat dengan penuh gabut ❤️
+        </footer>
+
+    </div>
+</div>
+
+<script>
+
+// TOMBOL BUKA PESAN
+const openBtn = document.getElementById("openBtn");
+const message = document.getElementById("message");
+const loveBtn = document.getElementById("loveBtn");
+const finalMessage = document.getElementById("finalMessage");
+const card = document.getElementById("card");
+
+openBtn.addEventListener("click", function() {
+
+    message.classList.remove("hidden");
+    message.classList.add("pop");
+
+    openBtn.style.display = "none";
+
+    heartBurst(35);
+    createSparkles(20);
+    createHearts(25);
+
+    message.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+});
+
+// TOMBOL SAYANG
+loveBtn.addEventListener("click", function() {
+
+    finalMessage.classList.remove("hidden");
+    finalMessage.classList.remove("pop");
+
+    void finalMessage.offsetWidth;
+    finalMessage.classList.add("pop");
+
+    loveBtn.textContent = "I LOVE YOU TOO! ❤️";
+
+    heartBurst(60);
+    createHearts(50);
+    createSparkles(35);
+
+    card.classList.remove("shake");
+    void card.offsetWidth;
+    card.classList.add("shake");
+
+    loveBtn.disabled = true;
+
+});
+
+// MEMBUAT HATI MELAYANG
+function createHearts(jumlah) {
+
+    for(let i = 0; i < jumlah; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = ["❤️","💗","💕","💖","💘"][
+            Math.floor(Math.random() * 5)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+        heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 7000);
+
+    }
+
+}
+
+// EFEK LEDAKAN HATI
+function heartBurst(jumlah) {
+
+    for(let i = 0; i < jumlah; i++) {
+
+        const heart = document.createElement("div");
+
+        heart.className = "burst-heart";
+        heart.innerHTML = ["❤️","💖","💕","💗","🥰"][
+            Math.floor(Math.random() * 5)
+        ];
+
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        const x = (Math.random() - 0.5) * 500;
+        const y = (Math.random() - 0.5) * 500;
+
+        heart.style.setProperty("--x", x + "px");
+        heart.style.setProperty("--y", y + "px");
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1600);
+
+    }
+
+}
+
+// EFEK KILAUAN
+function createSparkles(jumlah) {
+
+    for(let i = 0; i < jumlah; i++) {
+
+        const sparkle = document.createElement("div");
+
+        sparkle.className = "sparkle";
+        sparkle.innerHTML = "✨";
+
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.top = Math.random() * 100 + "vh";
+        sparkle.style.fontSize = "25px";
+
+        document.body.appendChild(sparkle);
+
+        setTimeout(() => sparkle.remove(), 1200);
+
+    }
+
+}
+
+// EFEK KLIK LAYAR
+document.addEventListener("click", function(e) {
+
+    const ripple = document.createElement("div");
+
+    ripple.className = "ripple";
+
+    ripple.style.left = e.clientX + "px";
+    ripple.style.top = e.clientY + "px";
+
+    document.body.appendChild(ripple);
+
+    setTimeout(() => ripple.remove(), 800);
+
+});
+
+// HUJAN HATI OTOMATIS
+setInterval(() => {
+    createHearts(1);
+}, 1200);
+
+</script>
+
+</body>
+</html>
